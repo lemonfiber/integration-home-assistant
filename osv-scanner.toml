@@ -1,0 +1,16 @@
+# Advisories OSV-Scanner passes over here, each with why and until when.
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4403"
+ignoreUntil = 2027-01-12T00:00:00Z
+reason = "orjson is transitive only, through homeassistant 2026.10.4, aiohasupervisor 0.6.0 and webrtc-models 0.3.0. No orjson release fixes the advisory: it is last affected at 3.13.0, the newest."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4405"
+ignoreUntil = 2027-01-12T00:00:00Z
+reason = "orjson is transitive only, through homeassistant 2026.10.4, aiohasupervisor 0.6.0 and webrtc-models 0.3.0. No orjson release fixes the advisory: it is last affected at 3.13.0, the newest."
+
+[[IgnoredVulns]]
+id = "PYSEC-2026-4406"
+ignoreUntil = 2027-01-12T00:00:00Z
+reason = "orjson is transitive only, through homeassistant 2026.10.4, aiohasupervisor 0.6.0 and webrtc-models 0.3.0. No orjson release fixes the advisory: it is last affected at 3.13.0, the newest."
