@@ -44,7 +44,7 @@ override-dependencies = ["pyjwt>=2.15.0", "pillow>=13.0.0", "uv>=0.13.4"]
 include = ["custom_components", "tests", "scripts"]
 # The vendored client is held to strict typing in its own repository, and is
 # found here through `extraPaths`, where its own absolute imports find it.
-exclude = ["custom_components/lemonfiber/_vendor", "scripts/no_open_codeql_alert.py", "**/__pycache__", ".venv"]
+exclude = ["custom_components/lemonfiber/_vendor", "**/__pycache__", ".venv"]
 extraPaths = ["custom_components/lemonfiber/_vendor"]
 pythonVersion = "3.14"
 typeCheckingMode = "strict"
@@ -80,9 +80,8 @@ branch = true
 # the integration's files `lemonfiber/...` and none shares a name with one in
 # `scripts/`: two `__init__.py` under one name reach Sonar as one file.
 source = ["custom_components", "scripts"]
-# The vendored client is measured in its own repository, and
-# `no_open_codeql_alert.py` is the spec's shared gate, measured where it is kept.
-omit = ["custom_components/lemonfiber/_vendor/*", "scripts/no_open_codeql_alert.py"]
+# The vendored client is measured in its own repository.
+omit = ["custom_components/lemonfiber/_vendor/*"]
 
 [tool.coverage.report]
 fail_under = 100

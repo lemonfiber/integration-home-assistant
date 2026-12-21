@@ -12,9 +12,8 @@
 target-version = "py314"
 line-length = 110
 
-# A byte-identical copy of the spec's shared gate, linted where it is maintained,
-# and the vendored client.
-extend-exclude = ["scripts/no_open_codeql_alert.py", "custom_components/lemonfiber/_vendor"]
+# The vendored client.
+extend-exclude = ["custom_components/lemonfiber/_vendor"]
 
 [lint]
 select = ["ALL", "E", "W", "F", "B", "I", "SIM", "UP", "RUF", "EXE", "FURB", "ISC"]
