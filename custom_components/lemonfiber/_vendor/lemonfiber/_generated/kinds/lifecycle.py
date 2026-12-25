@@ -11,11 +11,15 @@ from ..shared.condition import Condition
 from ..shared.conflict_report import ConflictReport
 from ..shared.dropped import Plan, UpInstallOffered
 from ..shared.forwarded import Forwarded
-from ..shared.move_offered import MoveOffered
+from ..shared.move_offered import MoveOffered, Unclaimed
+from ..shared.plugin_proving import PluginProving
+from ..shared.seed_severity import Unstopped, Wiring
 from ..shared.service import Service
 from ..shared.stack_edit import StackEdit
 from ..shared.stack_move_taken import StackMoveTaken
+from ..shared.unchecked import Unchecked
 from ..shared.unvetted import Unvetted
+from ..shared.waiting import Waiting
 
 
 class LifecycleEnvelope(typing.TypedDict):
@@ -33,6 +37,10 @@ class LifecycleReport(typing.TypedDict):
 
     action: str
     """The Compose subcommand that was run."""
+    claimed: typing.NotRequired[list[Wiring]]
+    """Each claim it asked, as a seed reports one: a part somebody else holds reads as
+    refused and was left running. On a rehearsal, each claim it would ask.
+    """
     command: list[str]
     """The exact command, so what happened is never a matter of trust."""
     condition: typing.NotRequired[Condition | None]
@@ -114,6 +122,10 @@ class LifecycleReport(typing.TypedDict):
     their business, and the start goes ahead — what this changes is whether an
     operator meeting a bind failure knows who is holding the port.
     """
+    proved: typing.NotRequired[list[PluginProving]]
+    """Each proof owed a service it started, with what asking it came to; on a rehearsal,
+    each it would ask, with nothing.
+    """
     rehearsed: bool
     """Whether this was a rehearsal."""
     rendering: typing.NotRequired[str | None]
@@ -142,6 +154,10 @@ class LifecycleReport(typing.TypedDict):
     """
     status: typing.NotRequired[int | None]
     """The exit status, absent for a rehearsal or a signalled process."""
+    stopped: typing.NotRequired[list[str]]
+    """Every service it started that was stopped again because a proof owed it did not
+    hold.
+    """
     swept: typing.NotRequired[list[str]]
     """Every network the engine holds for the project that the project no longer
     declares, by the engine's name: disconnected and taken away before a start, or
@@ -152,6 +168,16 @@ class LifecycleReport(typing.TypedDict):
     other action, which is what tells a reader that nothing was left running
     on purpose.
     """
+    unasked: typing.NotRequired[str | None]
+    """Why the proofs owed the services it started could not be asked, or what they came
+    to could not be kept, where it could not.
+    """
+    unchecked: typing.NotRequired[list[Unchecked]]
+    """Each part lemonfiber's record says it holds whose holder it could not check, left
+    running.
+    """
+    unclaimed: typing.NotRequired[list[Unclaimed]]
+    """Each part it could not claim, stopped again unless `unstopped` names it."""
     unegressed: typing.NotRequired[list[str]]
     """Each service declaring egress a start holds back because no egress can be written
     for it, in words naming it and why. Empty for every other action.
@@ -164,9 +190,18 @@ class LifecycleReport(typing.TypedDict):
     """Each service taking `render` a start writes without the host's render devices, in
     words naming it. Empty for every other action.
     """
+    unstopped: typing.NotRequired[list[Unstopped]]
+    """Every service it started that a claim or a proof did not hold for and that could
+    not be stopped again, each with why.
+    """
     unvetted: typing.NotRequired[Unvetted | None]
     """The operator's overlay and every service it changes, where there is one: merged
     over the project this run starts, and held to nothing lemonfiber vets.
+    """
+    waiting: typing.NotRequired[list[Waiting]]
+    """Each service a start holds back until the operator gives what it needs to start, and
+    each held back with one, with everything it waits for and never a value: neither
+    started nor waited on, and not among the services. Empty for every other action.
     """
     watched: typing.NotRequired[str | None]
     """What holding the outside watcher to the stack's monitors came to, where it was
