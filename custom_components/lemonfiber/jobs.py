@@ -43,7 +43,7 @@ class Outcome(StrEnum):
     FINISHED = "finished"
     """The work finished."""
     ENDED = "ended"
-    """The work ended before it finished: its name was released, or nothing asked after it."""
+    """The work ended before it finished: its name was released, nothing asked after it, or the services it followed went quiet."""
     FAILED = "failed"
     """The stack refused the action, or the work failed."""
 
