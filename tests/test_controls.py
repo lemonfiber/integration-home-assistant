@@ -46,6 +46,7 @@ RESTART_SONARR: Final = "button.127_0_0_1_restart_sonarr"
 RESTARTED: Final = Reply(202, envelope("job", {"action": "restart", "job": "j-2"}))
 STARTED: Final = Reply(202, envelope("job", {"action": "diagnose", "job": "j-1"}))
 RESTART_OFFER: Final = Reply(body=envelope("lifecycle", {"offer": "o-restart", "rehearsed": True}))
+ENDED: Final = Reply(body=envelope("ended", {"action": "diagnose", "ended": "released", "job": "j-1"}))
 PAUSE_OFFER: Final = Reply(
     body=envelope("pausing", {"asked": "pause", "clients": [], "offer": "o-pause", "rehearsed": True}),
 )
@@ -121,7 +122,7 @@ async def test_a_job_that_ended_before_it_finished_says_so(
 ) -> None:
     serve(stack, "act")
     stack.reply("/api/actions/diagnose", STARTED)
-    stack.reply("/api/jobs/j-1", Reply(body=STARTED.body))
+    stack.reply("/api/jobs/j-1", ENDED)
     await set_up(hass, entry)
     fired = async_capture_events(hass, JOB_EVENT)
     await press(hass)
